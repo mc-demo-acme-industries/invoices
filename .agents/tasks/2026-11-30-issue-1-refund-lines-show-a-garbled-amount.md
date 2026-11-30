@@ -32,7 +32,7 @@ The issue has no checklist, so the first acceptance criterion restates the issue
 
 - [x] **Resolved.** Refund lines show a garbled amount: the behaviour the issue describes works as asked.
 - [x] **Tested.** A test covers the change, and the repo's whole test suite passes.
-- [ ] **PR.** The PR carries this Spec and `Closes #1`; it opens ready for review only with the suite green, else as a draft stating the failure and what was tried.
+- [ ] **PR.** The PR carries this Spec and `Closes #1`; it opens ready for review only with the suite green, else as a draft stating the failure and what was tried. (CI-proven: PR opened by the Broker)
 
 ## Agent results
 
