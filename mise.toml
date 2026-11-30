@@ -1,0 +1,5 @@
+# The toolchain this repo builds and tests with. The agent's box reads it to set up its
+# environment; it is the same Node the CI uses.
+[tools]
+node = "22.23.2"
+"npm:npm" = "10.9.8"

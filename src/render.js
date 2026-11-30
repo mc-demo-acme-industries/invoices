@@ -1,0 +1,20 @@
+import { lineTotal, totals } from "./invoice.js";
+import { formatMoney } from "./money.js";
+
+/** A plain-text invoice. */
+export function render(invoice) {
+  const currency = invoice.currency ?? "USD";
+  const rows = invoice.lines.map(
+    (l) => `${l.description.padEnd(30)} ${String(l.quantity).padStart(4)} x ${l.unitPrice.padStart(8)}  ${formatMoney(lineTotal(l), currency).padStart(12)}`,
+  );
+  const t = totals(invoice);
+  return [
+    `Invoice ${invoice.number} for ${invoice.customer}`,
+    "",
+    ...rows,
+    "",
+    `${"Subtotal".padEnd(49)}${formatMoney(t.subtotal, currency).padStart(12)}`,
+    `${`Tax (${invoice.taxRate ?? 0}%)`.padEnd(49)}${formatMoney(t.tax, currency).padStart(12)}`,
+    `${"Total".padEnd(49)}${formatMoney(t.total, currency).padStart(12)}`,
+  ].join("\n");
+}

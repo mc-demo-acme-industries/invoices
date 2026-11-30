@@ -1,0 +1,18 @@
+{
+  "name": "example-client-invoices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small invoicing library and CLI: the example client repo for the agent-uplink trial.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "22.23.2"
+  },
+  "packageManager": "npm@10.9.8",
+  "bin": {
+    "invoice": "bin/invoice.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
