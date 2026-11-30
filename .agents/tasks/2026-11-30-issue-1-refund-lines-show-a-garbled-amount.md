@@ -39,6 +39,7 @@ The issue has no checklist, so the first acceptance criterion restates the issue
 **Status:** resolved
 **Last run:** 2026-11-30
 **Run by:** issue-1
+**Headline:** Negative amounts now format as -$19.99; refund lines and negative totals fixed, suite green.
 
 Cause: `formatMoney` in `src/money.js` used `Math.floor` and `%` on negative cents, so -1999 gave whole -20 and frac -99. It now formats the absolute value and prefixes the sign before the symbol.
 
