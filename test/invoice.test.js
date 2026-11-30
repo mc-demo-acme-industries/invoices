@@ -36,3 +36,13 @@ test("render prints the lines and totals", () => {
   assert.match(text, /Design work\s+3 x\s+120\.00\s+\$360\.00/);
   assert.match(text, /Total\s+\$436\.99$/);
 });
+
+test("render prints a refund line and a negative total as -$x.xx", () => {
+  const text = render({
+    number: "INV-003",
+    customer: "Acme Ltd",
+    lines: [{ description: "Refund: duplicate hosting", quantity: -1, unitPrice: "19.99" }],
+  });
+  assert.match(text, /Refund: duplicate hosting\s+-1 x\s+19\.99\s+-\$19\.99/);
+  assert.match(text, /Total\s+-\$19\.99$/);
+});
