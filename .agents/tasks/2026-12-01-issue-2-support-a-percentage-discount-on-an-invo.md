@@ -31,7 +31,7 @@ The acceptance criteria below start with the issue's own checklist.
 - [x] The rendered invoice shows a "Discount (N%)" line between Subtotal and Tax when there is one
 - [x] A discount outside 0 to 100 is refused with a clear error
 - [x] **Tested.** A test covers the change, and the repo's whole test suite passes.
-- [ ] **PR.** The PR carries this Spec and `Closes #2`; it opens ready for review only with the suite green, else as a draft stating the failure and what was tried.
+- [x] **PR.** The PR carries this Spec and `Closes #2`; it opens ready for review only with the suite green, else as a draft stating the failure and what was tried.
 
 ## Agent results
 
@@ -49,7 +49,7 @@ The acceptance criteria below start with the issue's own checklist.
 | "Discount (N%)" line between Subtotal and Tax | VERIFIED | `render shows a Discount line between Subtotal and Tax only when there is one`; ran `bin/invoice.js` on the example with a 10% discount |
 | Outside 0 to 100 refused with a clear error | VERIFIED | `totals refuses a discount outside 0 to 100` (`discount percent out of range (0 to 100): 101`) |
 | Tested, whole suite passes | VERIFIED | `npm test`: 13 tests, 0 fail |
-| PR carries Spec and `Closes #2` | VERIFIED | Land request below; the Broker opens the PR |
+| PR carries Spec and `Closes #2` | VERIFIED | Spec committed on agent/issue-2; the Land request body below ends with `Closes #2`; `npm test` shows 13 pass / 0 fail, so the PR opens ready, not draft |
 
 **Review:** /code-review medium at 060b7275cbcd3af1e9c9ea3257f6e796f6bf224f - 6 found, 0 fixed, 6 rebutted
 
