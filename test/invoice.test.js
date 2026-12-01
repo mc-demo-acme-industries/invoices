@@ -36,3 +36,29 @@ test("render prints the lines and totals", () => {
   assert.match(text, /Design work\s+3 x\s+120\.00\s+\$360\.00/);
   assert.match(text, /Total\s+\$436\.99$/);
 });
+
+test("render prints a refund line with the sign before the symbol", () => {
+  const text = render({
+    number: "INV-002",
+    customer: "Acme Ltd",
+    taxRate: 15,
+    lines: [
+      { description: "Design work", quantity: 2, unitPrice: "120.00" },
+      { description: "Refund: duplicate hosting", quantity: -1, unitPrice: "19.99" },
+    ],
+  });
+  assert.match(text, /Refund: duplicate hosting\s+-1 x\s+19\.99\s+-\$19\.99\n/);
+  assert.doesNotMatch(text, /\$-/);
+});
+
+test("render prints a negative total with the sign before the symbol", () => {
+  const text = render({
+    number: "INV-003",
+    customer: "Acme Ltd",
+    taxRate: 15,
+    lines: [{ description: "Refund", quantity: -1, unitPrice: "100.00" }],
+  });
+  assert.match(text, /Subtotal\s+-\$100\.00\n/);
+  assert.match(text, /Tax \(15%\)\s+-\$15\.00\n/);
+  assert.match(text, /Total\s+-\$115\.00$/);
+});

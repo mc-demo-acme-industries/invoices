@@ -15,7 +15,9 @@ export function toCents(amount) {
 export function formatMoney(cents, currency = "USD") {
   const symbol = SYMBOLS[currency];
   if (!symbol) throw new Error(`unknown currency: ${currency}`);
-  const whole = Math.floor(cents / 100);
-  const frac = String(cents % 100).padStart(2, "0");
-  return `${symbol}${whole.toLocaleString("en-US")}.${frac}`;
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(cents);
+  const whole = Math.floor(abs / 100);
+  const frac = String(abs % 100).padStart(2, "0");
+  return `${sign}${symbol}${whole.toLocaleString("en-US")}.${frac}`;
 }

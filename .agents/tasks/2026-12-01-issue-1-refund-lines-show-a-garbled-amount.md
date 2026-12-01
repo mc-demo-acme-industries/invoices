@@ -30,7 +30,10 @@ The issue has no checklist and no steps with an expected result, so write your o
 
 ## Acceptance criteria
 
-- [ ] **Resolved.** The issue gives no checklist or steps with an expected result. Before coding, write your own checkable acceptance criteria for "Refund lines show a garbled amount" into this Spec, replacing this line, and quote them in the PR body.
+- [ ] **Refund line.** `node bin/invoice.js invoice.example.json` prints the refund line's amount as `-$19.99` (not `$-20.-99`).
+- [ ] **Any negative amount.** `formatMoney` renders every negative amount as `-` + symbol + magnitude, for all currencies: `formatMoney(-1999)` is `-$19.99`, `formatMoney(-5)` is `-$0.05`, `formatMoney(-123456, "NZD")` is `-NZ$1,234.56`.
+- [ ] **Negative total.** An invoice whose total is negative renders the Subtotal, Tax and Total lines as `-$x.xx` with the correct magnitude.
+- [ ] **No regression.** Zero and positive amounts format exactly as before.
 - [ ] **Tested.** A test covers the change, and the repo's whole test suite passes.
 - [ ] **PR.** The PR carries this Spec and `Closes #1`; it opens ready for review only with the suite green, else as a draft stating the failure and what was tried.
 
