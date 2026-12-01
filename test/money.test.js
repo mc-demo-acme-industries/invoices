@@ -25,3 +25,11 @@ test("formatMoney formats with a symbol and thousands separators", () => {
 test("formatMoney refuses an unknown currency", () => {
   assert.throws(() => formatMoney(100, "XYZ"), /unknown currency/);
 });
+
+test("formatMoney puts the minus sign before the symbol for negative amounts", () => {
+  assert.equal(formatMoney(-1999), "-$19.99");
+  assert.equal(formatMoney(-5), "-$0.05");
+  assert.equal(formatMoney(-100), "-$1.00");
+  assert.equal(formatMoney(-123456, "NZD"), "-NZ$1,234.56");
+  assert.equal(formatMoney(-999, "EUR"), "-€9.99");
+});
