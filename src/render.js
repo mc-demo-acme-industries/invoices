@@ -9,7 +9,7 @@ export function render(invoice) {
   );
   const t = totals(invoice);
   const discountRow =
-    t.discount === undefined || invoice.discountPercent === 0
+    !t.discount
       ? []
       : [`${`Discount (${invoice.discountPercent}%)`.padEnd(49)}${`${t.discount < 0 ? "" : "-"}${formatMoney(Math.abs(t.discount), currency)}`.padStart(12)}`];
   return [

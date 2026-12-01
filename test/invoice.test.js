@@ -78,3 +78,10 @@ test("render shows a Discount line between Subtotal and Tax only when there is o
   assert.doesNotMatch(render(invoice), /Discount/);
   assert.doesNotMatch(render({ ...invoice, discountPercent: 0 }), /Discount/);
 });
+
+test("render leaves the Discount line out when the discount amount rounds to zero", () => {
+  const tiny = { ...invoice, lines: [{ description: "Sample", quantity: 1, unitPrice: "0.10" }], taxRate: 0 };
+  const text = render({ ...tiny, discountPercent: 1 }); // 1% of 10 cents = 0.1 -> 0
+  assert.doesNotMatch(text, /Discount/);
+  assert.match(text, /Total\s+\$0\.10$/m);
+});
